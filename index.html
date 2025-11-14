@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi Reina</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        overflow: hidden;
+        font-family: Arial, sans-serif;
+        background: url('https://i.imgur.com/0Zf7K7K.jpeg') center/cover no-repeat;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        transition: background 1s ease;
+    }
+
+    #darkScene {
+        display: none;
+        position: absolute;
+        inset: 0;
+        background: #000;
+        z-index: 5;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+    }
+
+    .gift-box {
+        width: 180px;
+        height: 180px;
+        background: linear-gradient(#ff4da6, #ff0066);
+        border-radius: 20px;
+        position: relative;
+        cursor: pointer;
+        box-shadow: 0 0 20px rgba(255,0,100,0.8);
+        transition: transform 0.4s ease;
+    }
+
+    .lid {
+        width: 200px;
+        height: 50px;
+        background: linear-gradient(#ff80bf, #ff3385);
+        position: absolute;
+        top: -50px;
+        left: -10px;
+        border-radius: 10px;
+        transition: transform 0.5s ease;
+    }
+
+    .crown {
+        display: none;
+        font-size: 90px;
+        margin-top: 20px;
+        cursor: pointer;
+        animation: pulse 1.5s infinite;
+        z-index: 10;
+    }
+
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.15); }
+        100% { transform: scale(1); }
+    }
+
+    .star {
+        position: absolute;
+        top: -10px;
+        font-size: 20px;
+        animation: fall 3s linear infinite;
+        color: #fff;
+        opacity: 0.8;
+        z-index: 20;
+    }
+
+    @keyframes fall {
+        0% { transform: translateY(0) rotate(0deg); }
+        100% { transform: translateY(100vh) rotate(360deg); }
+    }
+
+    #words {
+        position: absolute;
+        bottom: 20px;
+        font-size: 22px;
+        text-align: center;
+        color: #ff69b4;
+        z-index: 15;
+        animation: fadeWords 3s infinite;
+    }
+
+    @keyframes fadeWords {
+        0% { opacity: 0; }
+        50% { opacity: 1; }
+        100% { opacity: 0; }
+    }
+</style>
+</head>
+<body>
+
+<div id="initialScene">
+    <div class="gift-box" onclick="openBox()">
+        <div class="lid" id="lid"></div>
+    </div>
+</div>
+
+<div id="darkScene">
+    <div class="crown" id="crown" onclick="showMessage()">👑</div>
+    <div id="words"></div>
+</div>
+
+<script>
+function openBox() {
+    document.body.style.background = '#000';
+    document.getElementById('initialScene').style.display = 'none';
+    document.getElementById('darkScene').style.display = 'flex';
+
+    const lid = document.getElementById('lid');
+    setTimeout(() => {
+        document.getElementById('crown').style.display = 'block';
+        startStars();
+        startWords();
+    }, 300);
+}
+
+function startStars() {
+    setInterval(() => {
+        let star = document.createElement('div');
+        star.classList.add('star');
+        star.innerHTML = '✨';
+        star.style.left = Math.random() * window.innerWidth + 'px';
+        document.body.appendChild(star);
+
+        setTimeout(() => {
+            star.remove();
+        }, 3000);
+    }, 300);
+}
+
+function startWords() {
+    const phrases = [
+        'Te amo infinitamente 💘',
+        'Te extraño eternamente 💗',
+        'Sinceramente tú eres mi todo 💞',
+        'MUAAAAAAAAA 💋💋💋',
+        'Mi reina por siempre 👑'
+    ];
+
+    let index = 0;
+    const wordsDiv = document.getElementById('words');
+
+    setInterval(() => {
+        wordsDiv.innerHTML = phrases[index];
+        index = (index + 1) % phrases.length;
+    }, 2500);
+}
+
+function showMessage() {
+    alert('Te doy esta corona porque eres la reina de mi vida. ❤️');
+}
+</script>
+
+</body>
+</html>
